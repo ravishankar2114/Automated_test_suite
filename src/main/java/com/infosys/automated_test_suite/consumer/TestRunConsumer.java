@@ -24,7 +24,7 @@ public class TestRunConsumer {
         String result = testExecutor.executeTest(message);
         System.out.println(result);
 
-        // ✅ Save result in DB
+        // The part of saving results in MySQL...
         testRunService.saveTestRun(message, "COMPLETED", result);
         System.out.println("💾 TestRun saved in database.");
     }

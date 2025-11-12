@@ -21,10 +21,11 @@ public class TestRunController {
     @PostMapping("/start")
     public String startTestRun(@RequestParam String testName) {
         String message = "Start Test: " + testName;
+        System.out.println("📤 Sent to RabbitMQ: " + message);
         publisher.sendTestRunRequest(message);
-        System.out.println("🧪 Test Run Triggered: " + testName);
-        return "✅ Test Run '" + testName + "' scheduled successfully!";
+        return "✅ Triggered Test: " + testName;
     }
+
 
     @GetMapping("/all")
     public List<TestRun> getAllRuns() {

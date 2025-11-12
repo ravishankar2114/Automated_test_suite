@@ -13,7 +13,6 @@ public class TestRun {
 
     @Column(name = "screenshot_path")
     private String screenshotPath;
-    
 
     private String testName;
     private String status;
@@ -21,17 +20,17 @@ public class TestRun {
     private LocalDateTime endTime;
     private String result;
 
-    // ✅ Default constructor
+    // Default constructor
     public TestRun() {}
 
-    // ✅ 3-argument constructor (used in your service)
+    // 3-argument constructor (used in our service)
     public TestRun(String testName, String status, LocalDateTime startTime) {
         this.testName = testName;
         this.status = status;
         this.startTime = startTime;
     }
 
-    // ✅ 4-argument constructor (used in other places)
+    // 4-argument constructor (used in other places)
     public TestRun(String testName, String status, LocalDateTime startTime, String result) {
         this.testName = testName;
         this.status = status;
@@ -39,7 +38,7 @@ public class TestRun {
         this.result = result;
     }
 
-    // ✅ Getters & Setters
+    // Getters & Setters
     public Long getId() { return id; }
     public String getTestName() { return testName; }
     public void setTestName(String testName) { this.testName = testName; }
